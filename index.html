@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen Alpha Dictionary</title>
+<style>
+body{margin:0;font:17px/1.45 system-ui;background:#fff;color:#15163a}
+header{background:#2b37d6;color:#fff;padding:24px 18px}
+h1{margin:0 0 12px}
+main{padding:12px 18px 40px}
+input,button{box-sizing:border-box;font:inherit;width:100%;padding:11px;margin-top:8px;border:2px solid #d9dbf2;border-radius:10px}
+button{background:#ffe14a;color:#15163a}
+article{padding:14px 0;border-bottom:1px solid #d9dbf2}
+h2,p{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Gen Alpha Dictionary</h1>
+<input id="q" placeholder="Search a word or meaning">
+</header>
+<main>
+<div id="list"></div>
+<form id="add">
+<h2>Add a word</h2>
+<input id="w" placeholder="Word" required>
+<input id="m" placeholder="Meaning" required>
+<input id="e" placeholder="Example (optional)">
+<button>Add word</button>
+</form>
+</main>
+<script>
+const base=`6-7|A nonsense catchphrase.|Page 67? Six seven!
+Ate|Did something really well.|You ate that dance.
+Aura|Your cool factor or vibe.|He lost aura tripping.
+Aura farming|Trying to look cool.|Stop aura farming.
+Beta|A follower or weak person.|Don't be a beta.
+Bet|Okay, agreed.|Meet at 5? Bet.
+Bop|A really good song.|This is a bop.
+Brain rot|Silly, low-value online content.|This video is brain rot.
+Bussin|Very tasty or good.|These fries are bussin.
+Cap|A lie.|That's cap.
+Chat|Talking to everyone around, like a streamer.|Chat, is this real?
+Chopped|Unattractive or bad.|My haircut is chopped.
+Chud|An insult for an uncool or unpleasant person.|Don't call people chud.
+Cook|Do something skilfully.|Let him cook.
+Cooked|In big trouble.|I'm cooked.
+Crine|Crying, usually from laughing.|I'm crine.
+Delulu|Delusional.|She's delulu.
+Drip|Stylish clothes.|Nice drip.
+Fanum tax|Taking some of a friend's food.|Fanum tax on your chips.
+Fire|Excellent.|That game is fire.
+Glazing|Praising someone too much.|Quit glazing him.
+Goated|The greatest.|That player is goated.
+It's giving|It has the feel of.|It's giving pirate.
+L|A loss.|Take the L.
+Larp|Pretending to be something you're not.|He's larping as a chef.
+Lowkey|Somewhat, or quietly.|I lowkey like it.
+Mid|Average.|The movie was mid.
+Mog|Outshine someone.|He mogged everyone.
+No cap|Seriously, no lie.|Best pizza, no cap.
+NPC|Someone acting robotic.|Such an NPC reply.
+Ohio|Weird.|Only in Ohio.
+Preppy|Bright, trendy style.|Her room is preppy.
+Quiet on the creek|Keep it between us.|I got a phone. Quiet on the creek.
+Rage bait|Content made to anger people.|It's rage bait.
+Rizz|Charm.|He's got rizz.
+Sigma|A cool, independent person.|What the sigma?
+Skibidi|A nonsense word, good or bad.|That's so skibidi.
+Slay|Do something impressively.|You slayed.
+Sus|Suspicious.|That's sus.
+W|A win.|Big W.`.split('\n').map(x=>x.split('|'));
+let mine=[];
+try{mine=JSON.parse(localStorage.getItem('words'))||[]}catch(x){}
+const $=id=>document.getElementById(id);
+function draw(){
+  const s=$('q').value.toLowerCase();
+  $('list').replaceChildren(...[...base,...mine]
+    .sort((a,b)=>a[0].localeCompare(b[0]))
+    .filter(a=>(a[0]+' '+a[1]).toLowerCase().includes(s))
+    .map(a=>{
+      const box=document.createElement('article');
+      ['h2','p','p'].forEach((t,i)=>{
+        const n=document.createElement(t);
+        n.textContent=a[i];
+        box.append(n);
+      });
+      return box;
+    }));
+}
+$('q').oninput=draw;
+$('add').onsubmit=ev=>{
+  ev.preventDefault();
+  mine.push(['w','m','e'].map(i=>$(i).value));
+  try{localStorage.setItem('words',JSON.stringify(mine))}catch(x){}
+  ev.target.reset();
+  draw();
+};
+draw();
+</script>
+</body>
+</html>
